@@ -6,7 +6,10 @@ All notable changes to `FoPost.Sdk` are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-25
+
 ### Changed
+
 - **Breaking:** `Ads.UploadConversionsAsync` returns `ConversionUploadResult` (`Id`, `Accepted`,
   `EventCount`, `Replayed`) instead of the accepted count, and takes an optional `idempotencyKey`
   sent as the `Idempotency-Key` header.
@@ -15,8 +18,11 @@ All notable changes to `FoPost.Sdk` are listed here. The format follows
 - An X account connected before this release answers 409 `reconnect_required` to repost,
   bookmark and follow until it is reconnected, because the grant now asks for the bookmark and
   follow permissions. Every one of these calls is an X API call metered to the workspace.
+- The Discord, Google Business and WhatsApp methods name the API operation they wrap in their
+  doc comments, so the collections checker can see them.
 
 ### Added
+
 - `Platforms.LinkedInPage`.
 - `client.Designs` (`DesignsResource`, scope `posts`): `ListAsync`, `CreateAsync`, `GetAsync`,
   `UpdateAsync`, `DeleteAsync`, `ListVersionsAsync`, `RestoreVersionAsync`, `DuplicateAsync`,
@@ -60,27 +66,6 @@ All notable changes to `FoPost.Sdk` are listed here. The format follows
 - `client.Inbox.ResolveAsync` (`ResolveInboxOptions`) resolves every unanswered item of one type
   in bulk, optionally only on some accounts or only items dated `Before` a moment, and returns how
   many changed. Nothing reaches a platform. Needs `inbox`.
-
-### Removed
-- **Breaking:** the inbox list options drop `State`, `Platform` and `Q`, and `Sort` takes `newest`
-  or `oldest` only; the inbox list endpoints no longer read them. Filter by `Status` and the
-  account ids instead.
-- `client.Blog` (`BlogResource`) and the retired `/v1/blog/*` endpoints it wrapped (settings,
-  website secret and test, destinations, keywords, articles), with the blog options and models
-  (including `BlogArticlePublishedPayload`) and `WebhookEvents.ArticlePublished`. Articles are
-  ordinary posts now; `client.Blogs` (remote articles on a connected site) is unchanged.
-- **Breaking:** the ads methods for endpoints the API no longer serves, with their options and
-  models. On `client.Ads`: `AccountTreeAsync`, the campaign, ad set and network ad methods
-  (create, get, update, delete, duplicate), the creative methods, every catalog, product, feed,
-  feed upload and product set method, and `LibraryAsync`. On `client.Ads.Google`: keywords,
-  keyword ideas and metrics, search terms, negative keyword lists, assets, asset groups,
-  recommendations and the optimization score. `CreateAdCampaignOptions.SmartPlus` goes with its
-  method. Boosts, standalone ads (`CreateAsync`), `BulkSetStatusAsync`, audiences, lead forms,
-  pixels, conversions and the remaining Google methods are unchanged.
-
-## [0.4.0] - 2026-10-18
-
-### Added
 - `client.Queue` (scope `posts`): the posting queue. `ListSlotsAsync`, `CreateSlotAsync`,
   `UpdateSlotAsync`, `DeleteSlotAsync`, `NextAsync` and `PreviewAsync`, with the `QueueSlot`,
   `QueueMove`, `QueueSlotDeletion` and `QueueNext` models. `CreatePostOptions.Schedule` and
@@ -110,9 +95,23 @@ All notable changes to `FoPost.Sdk` are listed here. The format follows
   `AddCommunityAsync` and `RemoveCommunityAsync` for X communities.
 - `OffsetPage<T>` and `OffsetPageMeta` for lists footed with `{ page, per_page, total, total_pages }`.
 
-### Changed
-- The Discord, Google Business and WhatsApp methods name the API operation they wrap in their
-  doc comments, so the collections checker can see them.
+### Removed
+
+- **Breaking:** the inbox list options drop `State`, `Platform` and `Q`, and `Sort` takes `newest`
+  or `oldest` only; the inbox list endpoints no longer read them. Filter by `Status` and the
+  account ids instead.
+- `client.Blog` (`BlogResource`) and the retired `/v1/blog/*` endpoints it wrapped (settings,
+  website secret and test, destinations, keywords, articles), with the blog options and models
+  (including `BlogArticlePublishedPayload`) and `WebhookEvents.ArticlePublished`. Articles are
+  ordinary posts now; `client.Blogs` (remote articles on a connected site) is unchanged.
+- **Breaking:** the ads methods for endpoints the API no longer serves, with their options and
+  models. On `client.Ads`: `AccountTreeAsync`, the campaign, ad set and network ad methods
+  (create, get, update, delete, duplicate), the creative methods, every catalog, product, feed,
+  feed upload and product set method, and `LibraryAsync`. On `client.Ads.Google`: keywords,
+  keyword ideas and metrics, search terms, negative keyword lists, assets, asset groups,
+  recommendations and the optimization score. `CreateAdCampaignOptions.SmartPlus` goes with its
+  method. Boosts, standalone ads (`CreateAsync`), `BulkSetStatusAsync`, audiences, lead forms,
+  pixels, conversions and the remaining Google methods are unchanged.
 
 ## [0.3.0] - 2026-10-18
 
