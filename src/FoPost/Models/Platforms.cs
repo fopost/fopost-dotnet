@@ -15,6 +15,7 @@ public static class Platforms
     public const string InstagramBusiness = "instagram-business";
     public const string Facebook = "facebook";
     public const string LinkedIn = "linkedin";
+    public const string LinkedInPage = "linkedin-page";
     public const string TikTok = "tiktok";
     public const string YouTube = "youtube";
     public const string Bluesky = "bluesky";
@@ -48,7 +49,7 @@ public static class Platforms
     /// <summary>Every platform name, in the order the API declares them.</summary>
     public static IReadOnlyList<string> All { get; } = new[]
     {
-        Twitter, Instagram, InstagramBusiness, Facebook, LinkedIn, TikTok, YouTube,
+        Twitter, Instagram, InstagramBusiness, Facebook, LinkedIn, LinkedInPage, TikTok, YouTube,
         Bluesky, Threads, Mastodon, Lemmy, Pinterest, Snapchat, Telegram, Twitch, Discord,
         Slack, Reddit, Tumblr, Dribbble, MeWe, DevTo, Hashnode, Medium, Substack,
         GoogleBusiness, Kick, Listmonk, WordPress, Nostr, Whop, Skool, WhatsApp,
