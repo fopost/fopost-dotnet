@@ -80,5 +80,6 @@ public class ModelTests
         Assert.Equal(Platforms.All.Count, Platforms.All.Distinct().Count());
         Assert.Contains(Platforms.InstagramBusiness, Platforms.All);
         Assert.Contains(Platforms.GoogleBusiness, Platforms.All);
+        Assert.Contains(Platforms.LinkedInPage, Platforms.All);
     }
 }

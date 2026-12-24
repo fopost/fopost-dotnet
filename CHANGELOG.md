@@ -17,6 +17,7 @@ All notable changes to `FoPost.Sdk` are listed here. The format follows
   follow permissions. Every one of these calls is an X API call metered to the workspace.
 
 ### Added
+- `Platforms.LinkedInPage`.
 - `client.Designs` (`DesignsResource`, scope `posts`): `ListAsync`, `CreateAsync`, `GetAsync`,
   `UpdateAsync`, `DeleteAsync`, `ListVersionsAsync`, `RestoreVersionAsync`, `DuplicateAsync`,
   `ExportAsync`, `BulkCreateAsync`, `ListPostsAsync`, `FromPostAsync`, and `TextToSlidesAsync`
